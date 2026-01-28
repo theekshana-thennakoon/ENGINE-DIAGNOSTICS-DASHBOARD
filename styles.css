@@ -130,6 +130,7 @@ header {
     padding: 12px 20px;
     border-radius: 10px;
     border: 1px solid var(--border-color);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     flex-shrink: 0;
 }
@@ -180,6 +181,7 @@ header {
     border-radius: 16px;
     padding: 20px;
     border: 1px solid var(--border-color);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: var(--shadow);
     transition: transform 0.3s, box-shadow 0.3s;
@@ -335,6 +337,7 @@ header {
     background: var(--panel-bg);
     border-radius: 16px;
     padding: 20px;
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
     backdrop-filter: blur(10px);
     box-shadow: var(--shadow);
@@ -357,6 +360,7 @@ header {
 .live-data-panel {
     background: var(--panel-bg);
     border-radius: 16px;
+    -webkit-backdrop-filter: blur(10px);
     padding: 20px;
     border: 1px solid var(--border-color);
     backdrop-filter: blur(10px);
