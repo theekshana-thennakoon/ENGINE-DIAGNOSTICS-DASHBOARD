@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engine Diagnostics Dashboard | Victorious Team</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Roboto+Mono:wght@300;400;500&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="grid-lines"></div>
+
+    <div class="container">
+        <button class="mobile-menu-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i> MENU
+        </button>
+
+        <header>
+            <div class="logo-section">
+                <div class="logo">V</div>
+                <div class="header-text">
+                    <h1>ENGINE DIAGNOSTICS DASHBOARD</h1>
+                    <p>REAL-TIME FAULT PROBABILITY MONITORING</p>
+                </div>
+            </div>
+
+            <div class="connection-status" id="connectionStatus">
+                <div class="status-indicator"></div>
+                <div class="status-text">
+                    CONNECTED TO <span class="pi-info">RASPBERRY PI 4</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Misfire Probability Panel -->
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fas fa-fire"></i>
+                        ENGINE MISFIRE
+                    </div>
+                    <div class="probability-display">
+                        <div class="probability-value" id="misfire-prob">68%</div>
+                        <div class="probability-label">PROBABILITY</div>
+                    </div>
+                </div>
+
+                <div class="probability-bar-container">
+                    <div class="probability-bar" id="misfire-bar" style="width: 68%"></div>
+                </div>
+
+                <div class="severity-indicator">
+                    <span>LOW</span>
+                    <span>MEDIUM</span>
+                    <span>HIGH</span>
+                </div>
+
+                <div class="panel-content">
+                    <div class="data-row">
+                        <div class="data-label">DATA SOURCE</div>
+                        <div class="data-value">OBD-II SENSORS</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">CONFIDENCE</div>
+                        <div class="data-value high">92%</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">LAST DETECTED</div>
+                        <div class="data-value">2 MIN AGO</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">TREND</div>
+                        <div class="data-value medium">INCREASING</div>
+                    </div>
+
+                    <div class="recommendation">
+                        <strong>RECOMMENDATION:</strong> Check spark plugs and ignition coils.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tappet Problem Probability Panel -->
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fas fa-volume-up"></i>
+                        TAPPET NOISE
+                    </div>
+                    <div class="probability-display">
+                        <div class="probability-value" id="tappet-prob">42%</div>
+                        <div class="probability-label">PROBABILITY</div>
+                    </div>
+                </div>
+
+                <div class="probability-bar-container">
+                    <div class="probability-bar" id="tappet-bar" style="width: 42%"></div>
+                </div>
+
+                <div class="severity-indicator">
+                    <span>LOW</span>
+                    <span>MEDIUM</span>
+                    <span>HIGH</span>
+                </div>
+
+                <div class="panel-content">
+                    <div class="data-row">
+                        <div class="data-label">DATA SOURCE</div>
+                        <div class="data-value">ACOUSTIC SENSORS</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">CONFIDENCE</div>
+                        <div class="data-value medium">85%</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">LAST DETECTED</div>
+                        <div class="data-value">15 MIN AGO</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">TREND</div>
+                        <div class="data-value low">STABLE</div>
+                    </div>
+
+                    <div class="recommendation">
+                        <strong>RECOMMENDATION:</strong> Check oil level and quality.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timing Chain Problem Probability Panel -->
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fas fa-cogs"></i>
+                        TIMING CHAIN
+                    </div>
+                    <div class="probability-display">
+                        <div class="probability-value" id="timing-prob">85%</div>
+                        <div class="probability-label">PROBABILITY</div>
+                    </div>
+                </div>
+
+                <div class="probability-bar-container">
+                    <div class="probability-bar" id="timing-bar" style="width: 85%"></div>
+                </div>
+
+                <div class="severity-indicator">
+                    <span>LOW</span>
+                    <span>MEDIUM</span>
+                    <span>HIGH</span>
+                </div>
+
+                <div class="panel-content">
+                    <div class="data-row">
+                        <div class="data-label">DATA SOURCE</div>
+                        <div class="data-value">VIBRATION SENSORS</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">CONFIDENCE</div>
+                        <div class="data-value high">96%</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">LAST DETECTED</div>
+                        <div class="data-value">CONTINUOUS</div>
+                    </div>
+                    <div class="data-row">
+                        <div class="data-label">TREND</div>
+                        <div class="data-value high">INCREASING</div>
+                    </div>
+
+                    <div class="recommendation">
+                        <strong>RECOMMENDATION:</strong> Immediate inspection required.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-panel">
+                <h2 class="chart-title">FAULT PROBABILITY TREND</h2>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-panel">
+                <h2 class="chart-title">PROBABILITY DISTRIBUTION</h2>
+                <div class="chart-container">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="live-data-panel">
+            <div class="live-data-header">
+                <h2 class="live-data-title">LIVE ENGINE PARAMETERS</h2>
+                <div class="status-text">
+                    UPDATED: <span id="update-time">00:00:00</span>
+                </div>
+            </div>
+
+            <div class="live-data-grid">
+                <div class="data-card">
+                    <div class="data-card-label">RPM</div>
+                    <div class="data-card-value" id="rpm-value">2,850</div>
+                    <div class="data-card-label">ENGINE SPEED</div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-card-label">ENGINE TEMP</div>
+                    <div class="data-card-value" id="temp-value">92°C</div>
+                    <div class="data-card-label">OPTIMAL RANGE</div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-card-label">OIL PRESSURE</div>
+                    <div class="data-card-value" id="oil-value">42 PSI</div>
+                    <div class="data-card-label">WITHIN SPEC</div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-card-label">VIBRATION LEVEL</div>
+                    <div class="data-card-value" id="vibration-value">7.2</div>
+                    <div class="data-card-label">HIGH</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>REAL-TIME ENGINE DIAGNOSTICS SYSTEM</p>
+            <div class="copyright">
+                <i class="fas fa-microchip"></i>
+                <span>RASPBERRY PI INTEGRATION | © <span id="current-year">2024</span> <span
+                        class="victorious-badge">VICTORIOUS</span> DEVELOPMENT TEAM</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
